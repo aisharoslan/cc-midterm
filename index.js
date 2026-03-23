@@ -18,4 +18,5 @@ window.onload = () => {
     for (let i = 1; i < 7; ++i) {
         setRandomPosition(`sketch${i}`)
     }
+    setRandomPosition('heartsketch')
 }

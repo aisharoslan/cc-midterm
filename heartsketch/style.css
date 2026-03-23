@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Staatliches&display=swap');
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'DM Mono', monospace;
+}
+
+canvas {
+    display: block;
+}
+
+a {
+    color: rgb(225, 255, 0);
+    text-decoration: none;
+    font-size: 16px;
+}
+
+nav {
+    background-color: rgb(100, 0, 255);
+    padding: 10px 36px;
+    overflow: hidden;
+    color: white;
+    text-shadow:
+        -1px -1px 0 rgb(100, 0, 255),
+        1px -1px 0 rgb(100, 0, 255),
+        -1px 1px 0 rgb(100, 0, 255),
+        1px 1px 0 rgb(100, 0, 255);
+}
+
+.nav-track {
+    display: inline-flex;
+    align-items: center;
+    gap: 72px;
+    white-space: nowrap;
+    animation: headlineSlide 15s linear infinite;
+}
+
+@keyframes headlineSlide {
+    0% {
+        transform: translateX(100vw);
+    }
+
+    100% {
+        transform: translateX(-100%);
+    }
+}
