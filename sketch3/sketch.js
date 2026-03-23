@@ -2,12 +2,30 @@ let x = 0, y = 0;
 let offsetIncrement = 1.01;
 let spirals = [];
 let maxRadius;
+let navHeight = 0;
+
+function getNavHeight() {
+  const topNav = document.getElementById('container');
+  return topNav ? topNav.offsetHeight : 0;
+}
+
+function layoutCanvas() {
+  navHeight = getNavHeight();
+  resizeCanvas(windowWidth, windowHeight - 2 * navHeight);
+  const cnv = document.querySelector('canvas');
+  if (cnv) {
+    cnv.style.position = 'fixed';
+    cnv.style.left = '0px';
+    cnv.style.top = `${navHeight}px`;
+  }
+  maxRadius = min(width, height) / 2;
+}
 
 function setup() {
-  createCanvas(windowWidth, windowHeight);
+  createCanvas(10, 10);
+  layoutCanvas();
   rectMode(CENTER);
   background(0);
-  maxRadius = min(width, height) / 2;
 }
 
 function createSpiral(xPos, yPos) {
@@ -44,4 +62,9 @@ function draw() {
 
 function mousePressed() {
   spirals.push(createSpiral(mouseX, mouseY));
+}
+
+function windowResized() {
+  layoutCanvas();
+  background(0);
 }

@@ -1,8 +1,26 @@
 let osc;
 let started = false;
+let navHeight = 0;
+
+function getNavHeight() {
+  const topNav = document.getElementById('container');
+  return topNav ? topNav.offsetHeight : 0;
+}
+
+function layoutCanvas() {
+  navHeight = getNavHeight();
+  resizeCanvas(windowWidth, windowHeight - 2 * navHeight);
+  const cnv = document.querySelector('canvas');
+  if (cnv) {
+    cnv.style.position = 'fixed';
+    cnv.style.left = '0px';
+    cnv.style.top = `${navHeight}px`;
+  }
+}
 
 function setup() {
-  createCanvas(windowWidth, windowHeight, WEBGL);
+  createCanvas(10, 10, WEBGL);
+  layoutCanvas();
   background(255);
 
   brush.set("marker", color(0, 0, 0), 1);
@@ -29,4 +47,8 @@ function draw() {
   } else {
     osc.amp(0, 0.1); // fade out
   }
+}
+
+function windowResized() {
+  layoutCanvas();
 }

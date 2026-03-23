@@ -3,6 +3,23 @@
 let balloons = [];
 let pops = [];
 let rise = 3;
+let navHeight = 0;
+
+function getNavHeight() {
+  const topNav = document.getElementById('container');
+  return topNav ? topNav.offsetHeight : 0;
+}
+
+function layoutCanvas() {
+  navHeight = getNavHeight();
+  resizeCanvas(windowWidth, windowHeight - 2 * navHeight);
+  const cnv = document.querySelector('canvas');
+  if (cnv) {
+    cnv.style.position = 'fixed';
+    cnv.style.left = '0px';
+    cnv.style.top = `${navHeight}px`;
+  }
+}
 
 function Balloon(x, y) {
   this.x = x;
@@ -68,10 +85,11 @@ function StaticPop(x, y, size) {
 }
 
 function setup() {
-  createCanvas(windowWidth, windowHeight);
+  createCanvas(10, 10);
+  layoutCanvas();
   pixelDensity(1);
 
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 10; i++) {
     balloons.push(new Balloon(random(100, width - 100), height + random(50, 300)));
   }
 }
@@ -100,4 +118,8 @@ function mousePressed() { // pop
       b.reset();
     }
   }
+}
+
+function windowResized() {
+  layoutCanvas();
 }

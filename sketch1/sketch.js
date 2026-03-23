@@ -3,15 +3,33 @@ let fft;
 
 let numCols = 30, numRows = 25;
 let colWidth, colHeight;
+let navHeight = 0;
+
+function getNavHeight() {
+  const topNav = document.getElementById('container');
+  return topNav ? topNav.offsetHeight : 0;
+}
+
+function layoutCanvas() {
+  navHeight = getNavHeight();
+  resizeCanvas(windowWidth, windowHeight - 2 * navHeight);
+  const cnv = document.querySelector('canvas');
+  if (cnv) {
+    cnv.style.position = 'fixed';
+    cnv.style.left = '0px';
+    cnv.style.top = `${navHeight}px`;
+  }
+  colWidth = width / numCols;
+  colHeight = height / numRows;
+}
 
 function preload() {
   song = loadSound('audio.mp3');
 }
 
 function setup() {
-  createCanvas(windowWidth, windowHeight);
-  colWidth = width / numCols;
-  colHeight = height / numRows;
+  createCanvas(10, 10);
+  layoutCanvas();
 
   fft = new p5.FFT(0.1); // low smoothing = responsive
   noStroke();
@@ -54,4 +72,8 @@ function mousePressed() {
   } else {
     song.play();
   }
+}
+
+function windowResized() {
+  layoutCanvas();
 }

@@ -2,9 +2,22 @@ let numCols = 30, numRows = 30;
 let w, h;
 
 let squares = [];
+let navHeight = 0;
+
+function getNavHeight() {
+  const topNav = document.getElementById('container-top');
+  return topNav ? topNav.offsetHeight : 0;
+}
 
 function setup() {
-  createCanvas(windowWidth, windowHeight);
+  navHeight = getNavHeight();
+  createCanvas(windowWidth, windowHeight - 2 * navHeight);
+  const cnv = document.querySelector('canvas');
+  if (cnv) {
+    cnv.style.position = 'fixed';
+    cnv.style.left = '0px';
+    cnv.style.top = `${navHeight}px`;
+  }
   noStroke();
 
   w = width / numCols;
@@ -51,6 +64,17 @@ function draw() {
     }
   }
 }
+
+function windowResized() {
+  navHeight = getNavHeight();
+  resizeCanvas(windowWidth, windowHeight - 2 * navHeight);
+  const cnv = document.querySelector('canvas');
+  if (cnv) {
+    cnv.style.top = `${navHeight}px`;
+  }
+  w = width / numCols;
+  h = height / numRows;
+}
 // heart function from https://editor.p5js.org/Mithru/sketches/Hk1N1mMQg
 function heart(x, y, size) {
   beginShape();
@@ -63,11 +87,11 @@ function heart(x, y, size) {
 function keyPressed() {
   if (key === ' ') {
     let index = 0;
-  for (let x = 0; x < numCols; x++) {
-    for (let y = 0; y < numRows; y++) {
-      squares[index] = 0.5; 
-      index++;
-    } 
-  } 
+    for (let x = 0; x < numCols; x++) {
+      for (let y = 0; y < numRows; y++) {
+        squares[index] = 0.5;
+        index++;
+      }
+    }
   }
 }

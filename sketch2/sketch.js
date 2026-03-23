@@ -1,10 +1,28 @@
-let numCols = 35; numRows = 20;
+let numCols = 40; numRows = 20;
 let colWidth, colHeight;
+let navHeight = 0;
 
-function setup() {
-  createCanvas(windowWidth, windowHeight);
+function getNavHeight() {
+  const topNav = document.getElementById('container');
+  return topNav ? topNav.offsetHeight : 0;
+}
+
+function layoutCanvas() {
+  navHeight = getNavHeight();
+  resizeCanvas(windowWidth, windowHeight - 2 * navHeight);
+  const cnv = document.querySelector('canvas');
+  if (cnv) {
+    cnv.style.position = 'fixed';
+    cnv.style.left = '0px';
+    cnv.style.top = `${navHeight}px`;
+  }
   colWidth = width / numCols;
   colHeight = height / numRows;
+}
+
+function setup() {
+  createCanvas(10, 10);
+  layoutCanvas();
   rectMode(CENTER);
 }
 
@@ -14,8 +32,9 @@ function draw() {
   for (let x = 0; x < numCols; ++x) {
     for (let y = 0; y < numRows; ++y) {
 
-      let cx = x * colWidth;
-      let cy = y * colHeight;
+      // center each ellipse in its grid cell so edges are covered
+      let cx = (x + 0.5) * colWidth;
+      let cy = (y + 0.5) * colHeight;
 
       // let b = 255 * noise(counter); // noise is between 0 and 1
       let r = 140 * noise(x / 5, y / 5, frameCount / 100); // 2D noise, framecount
@@ -33,4 +52,8 @@ function draw() {
       // ellipse(x * colWidth, y * colHeight, colWidth, colHeight);
     }
   }
+}
+
+function windowResized() {
+  layoutCanvas();
 }

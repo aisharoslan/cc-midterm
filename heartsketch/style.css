@@ -8,6 +8,7 @@ body {
 
 body {
     font-family: 'DM Mono', monospace;
+    overflow: hidden;
 }
 
 canvas {
@@ -20,11 +21,17 @@ a {
     font-size: 16px;
 }
 
-nav {
+#container-top,
+#container-bottom {
     background-color: rgb(100, 0, 255);
     padding: 10px 36px;
     overflow: hidden;
     color: white;
+    position: fixed;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    z-index: 10;
     text-shadow:
         -1px -1px 0 rgb(100, 0, 255),
         1px -1px 0 rgb(100, 0, 255),
@@ -32,20 +39,46 @@ nav {
         1px 1px 0 rgb(100, 0, 255);
 }
 
-.nav-track {
+#container-top {
+    top: 0;
+}
+
+#container-bottom {
+    bottom: 0;
+}
+
+#container-top .nav-track {
     display: inline-flex;
     align-items: center;
     gap: 72px;
     white-space: nowrap;
-    animation: headlineSlide 15s linear infinite;
+    animation: headlineSlideTop 15s linear infinite;
 }
 
-@keyframes headlineSlide {
+@keyframes headlineSlideTop {
     0% {
         transform: translateX(100vw);
     }
 
     100% {
         transform: translateX(-100%);
+    }
+}
+
+#container-bottom .nav-track {
+    display: inline-flex;
+    align-items: center;
+    gap: 72px;
+    white-space: nowrap;
+    animation: headlineSlideBottom 15s linear infinite;
+}
+
+@keyframes headlineSlideBottom {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100vw);
     }
 }

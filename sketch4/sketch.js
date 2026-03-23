@@ -1,9 +1,30 @@
 let cam;
 let scale = 16;
 let t = 0;
+let navHeight = 0;
+
+function getNavHeight() {
+  const topNav = document.getElementById('container');
+  return topNav ? topNav.offsetHeight : 0;
+}
+
+function layoutCanvas() {
+  navHeight = getNavHeight();
+  resizeCanvas(windowWidth, windowHeight - 2 * navHeight);
+  const cnv = document.querySelector('canvas');
+  if (cnv) {
+    cnv.style.position = 'fixed';
+    cnv.style.left = '0px';
+    cnv.style.top = `${navHeight}px`;
+  }
+  if (cam) {
+    cam.size(width / scale, height / scale);
+  }
+}
 
 function setup() {
-  createCanvas(windowWidth, windowHeight);
+  createCanvas(10, 10);
+  layoutCanvas();
   cam = createCapture(VIDEO, { flipped: true });
   cam.size(width / scale, height / scale);
   cam.hide(); // hides default video
@@ -53,4 +74,8 @@ function draw() {
   }
 
   t += 0.05;
+}
+
+function windowResized() {
+  layoutCanvas();
 }
